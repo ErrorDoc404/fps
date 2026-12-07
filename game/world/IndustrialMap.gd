@@ -19,6 +19,7 @@ func build(parent: Node3D) -> Dictionary:
 	_north()
 	_east_tanks()
 	_dressing()
+	_route_detail()
 	info["zones"]["warehouse_interior"] = AABB(Vector3(-18, -1, -24), Vector3(36, 9, 26))
 	info["zones"]["loading_yard"] = AABB(Vector3(-22, -1, 8), Vector3(44, 8, 34))
 	info["zones"]["extraction_zone"] = AABB(Vector3(-7, -1, -59), Vector3(14, 8, 14))
@@ -466,3 +467,42 @@ func _dressing() -> void:
 	for i in 10:   # rocks + desert scrub outside the fence line
 		var a2 := TAU * i / 10.0 + 0.3
 		Poly.place(root, ["PM/Fbx/SM_Env_Rock_01.fbx", "PM/Fbx/SM_Env_Rock_02.fbx", "PM/Fbx/SM_Env_Bush_Small_01.fbx"][i % 3], Props.A, Vector3(cos(a2) * 85.0, 0, sin(a2) * 85.0), rng.randf_range(0, 360))
+
+## Additional solid cover shared by server and clients; dressing is visual only.
+func _route_detail() -> void:
+	for entry in [[Vector3(-8, 0, 48), 15.0], [Vector3(10, 0, 48), -15.0], [Vector3(-27, 0, 15), 90.0], [Vector3(-27, 0, -18), 90.0], [Vector3(27, 0, -19), 90.0], [Vector3(28, 0, 8), 90.0]]:
+		var at: Vector3 = entry[0] + Vector3.UP * 0.475
+		var angle: float = entry[1]
+		_block(Vector3(3.2, 0.95, 0.6), at, angle)
+		if V:
+			Props.jersey_barrier(_node(at, angle))
+	if not V:
+		return
+	var road := Mat.concrete(Color(0.42, 0.43, 0.42))
+	var paint := Mat.painted(Color(0.85, 0.7, 0.22), 0.85)
+	var white := Mat.painted(Color(0.76, 0.77, 0.72), 0.9)
+	for x in [-26.0, 25.0]:
+		Geo.part(root, Vector3(5.0, 0.02, 52.0), Vector3(x, 0.025, -5), road, Vector3.ZERO, 0.0)
+		for z in range(-28, 21, 5):
+			Geo.part(root, Vector3(0.12, 0.01, 2.0), Vector3(x, 0.043, z), paint, Vector3.ZERO, 0.0)
+		for edge in [-2.35, 2.35]:
+			Geo.part(root, Vector3(0.09, 0.01, 51.0), Vector3(x + edge, 0.042, -5), white, Vector3.ZERO, 0.0)
+	for data in [["01 / WAREHOUSE", Vector3(1, 3.5, 2.28), 0.0], ["02 / MAINTENANCE", Vector3(-40, 3.5, 0.25), 0.0], ["03 / FUEL STORAGE", Vector3(29.75, 2.55, 25), -90.0]]:
+		var sign := Label3D.new()
+		sign.text = data[0]
+		sign.position = data[1]
+		sign.rotation_degrees.y = data[2]
+		sign.font_size = 64
+		sign.pixel_size = 0.012
+		sign.outline_size = 8
+		sign.modulate = Color(0.92, 0.86, 0.68)
+		root.add_child(sign)
+	var detail_rng := RandomNumberGenerator.new()
+	detail_rng.seed = 913
+	for i in range(28):
+		var x := detail_rng.randf_range(-21.0, 21.0)
+		var z := detail_rng.randf_range(9.0, 41.0)
+		var sz := Vector3(detail_rng.randf_range(0.3, 1.5), 0.012, detail_rng.randf_range(0.4, 1.8))
+		Geo.part(root, sz, Vector3(x, 0.027, z), Mat.painted(Color(0.30, 0.30, 0.27), 1.0), Vector3(0, detail_rng.randf_range(0, 180), 0), 0.0)
+	for x in [-20.0, -16.0, -12.0, 12.0, 16.0, 20.0]:
+		Geo.part(root, Vector3(0.10, 0.01, 4.0), Vector3(x, 0.035, 39), white, Vector3.ZERO, 0.0)

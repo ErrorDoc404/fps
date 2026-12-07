@@ -76,18 +76,18 @@ func _environment() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.85
+	env.ambient_light_energy = 0.73
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 0.95
 	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.82, 0.7, 0.56)
-	env.fog_density = 0.0045
+	env.fog_density = 0.0035
 	env.fog_aerial_perspective = 0.35
 	env.fog_sky_affect = 0.25
 	env.volumetric_fog_enabled = true          # Forward+ only; ignored by the compatibility renderer
-	env.volumetric_fog_density = 0.008
+	env.volumetric_fog_density = 0.005
 	env.volumetric_fog_albedo = Color(0.9, 0.82, 0.7)
 	env.volumetric_fog_anisotropy = 0.5
 	env.ssao_enabled = true
@@ -99,8 +99,8 @@ func _environment() -> void:
 	env.glow_bloom = 0.06
 	env.glow_hdr_threshold = 1.1
 	env.adjustment_enabled = true
-	env.adjustment_contrast = 1.06
-	env.adjustment_saturation = 0.92
+	env.adjustment_contrast = 1.10
+	env.adjustment_saturation = 0.98
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -644,6 +644,7 @@ func s_shot(kind: int, who: int, from: Vector3, to: Vector3, sound: String) -> v
 	if fx == null:
 		return
 	fx.tracer(from, to)
+	fx.muzzle(from, to - from)
 	Sfx.play_3d("shot_" + sound, from, -4.0 if kind == 0 else -2.0)
 	if kind == 0 and players.has(who):
 		var rem: Node = players[who].get_node_or_null("Remote")

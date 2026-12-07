@@ -33,6 +33,8 @@ var _b := {}                            # bone name -> index
 var _palm_local := {}                   # hand bone -> palm normal in hand-local rest space
 var _len := {}
 var _phase := 0.0
+var _gait := 0.0
+var _gait_direction := Vector2(0, 1)
 var _kick := 0.0
 var _lie := 0.0
 var _crouch := 0.0
@@ -148,11 +150,16 @@ func _aim(i: int, g: Transform3D, want: Vector3) -> Transform3D:
 	return g
 
 ## stance: 0 stand, 1 crouch, 2 prone; state: "alive" | "downed" | "dead"
-func pose(dt: float, stance: int, aim_pitch: float, speed: float, state := "alive") -> void:
+func pose(dt: float, stance: int, aim_pitch: float, speed: float, state := "alive", travel := Vector2.ZERO) -> void:
 	if _sk == null:
 		return
-	var moving := clampf(speed / 4.0, 0.0, 1.0)
-	_phase += dt * (3.0 + speed * 2.2)
+	var target_gait := clampf(speed / 3.4, 0.0, 1.0) if state == "alive" else 0.0
+	_gait = lerpf(_gait, target_gait, 1.0 - exp(-dt * 9.0))
+	var moving := _gait
+	var direction := travel.normalized() if travel.length() > 0.1 else Vector2(0, 1)
+	_gait_direction = _gait_direction.lerp(direction, 1.0 - exp(-dt * 9.0))
+	var stride := 0.48 if stance == 1 else (0.78 if speed > 4.0 else 0.62)
+	_phase = fposmod(_phase + dt * minf(speed, 6.5) * PI / stride, TAU)
 	_kick = maxf(0.0, _kick - dt * 8.0)
 	var lying := state != "alive" or stance == 2
 	_lie = move_toward(_lie, 1.0 if lying else 0.0, dt * 3.0)
@@ -228,8 +235,11 @@ func pose(dt: float, stance: int, aim_pitch: float, speed: float, state := "aliv
 				var side3 := "R" if bn.ends_with("R") else "L"
 				var sgn := 1.0 if side3 == "L" else -1.0
 				var step := sin(_phase + (0.0 if side3 == "L" else PI))
-				var foot := Vector3(g.origin.x + sgn * 0.02, 0.07, g.origin.z + step * 0.22 * moving)
-				foot.y += maxf(0.0, cos(_phase + (0.0 if side3 == "L" else PI))) * 0.09 * moving
+				var reach := 0.18 if stance == 1 else clampf(speed * 0.065, 0.13, 0.34)
+				var foot := Vector3(g.origin.x + sgn * 0.04, 0.07, g.origin.z)
+				foot.x += step * reach * moving * _gait_direction.x
+				foot.z += step * reach * moving * _gait_direction.y
+				foot.y += maxf(0.0, cos(_phase + (0.0 if side3 == "L" else PI))) * (0.07 + speed * 0.012) * moving
 				if _crouch > 0.0:
 					foot.z = lerpf(foot.z, g.origin.z + (0.28 if side3 == "L" else -0.18), _crouch)
 				if lying:

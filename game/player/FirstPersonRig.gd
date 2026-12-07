@@ -32,6 +32,13 @@ var _flash_mesh: Node3D
 var _flash_t := 0.0
 var _eye := 1.65
 var _fp_arms: SoldierModel
+var _gait_weight := 0.0
+var _sprint_weight := 0.0
+var _landing := 0.0
+var _was_grounded := false
+var _last_vertical := 0.0
+var _move_lean := 0.0
+var _breath_t := 0.0
 
 func _ready() -> void:
 	camera = Camera3D.new()
@@ -139,11 +146,26 @@ func _process(dt: float) -> void:
 	if m["sprinting"]:
 		fov_target += 4.0 * bob_mult
 	camera.fov = lerpf(camera.fov, fov_target, min(1.0, dt * 10.0))
-	# head bob from horizontal speed
+	# Distance-driven gait and stance-aware camera feedback.
 	var hspeed := Vector2(player.velocity.x, player.velocity.z).length()
-	_bob_t += dt * hspeed * 2.2
-	var bob_amt := 0.0 if not player.is_on_floor() else clampf(hspeed / 5.0, 0.0, 1.0) * bob_mult * (1.0 - _ads * 0.85)
-	var bob := Vector3(sin(_bob_t) * 0.012, absf(cos(_bob_t)) * 0.018, 0) * bob_amt
+	var grounded := player.is_on_floor()
+	var stance: int = m["stance"]
+	var stride := 0.78 if m["sprinting"] else (0.35 if stance == 2 else (0.48 if stance == 1 else 0.62))
+	_bob_t = fposmod(_bob_t + dt * hspeed * PI / stride, TAU)
+	var gait_target := clampf(hspeed / 3.4, 0.0, 1.0) if grounded else 0.0
+	_gait_weight = lerpf(_gait_weight, gait_target, 1.0 - exp(-dt * 10.0))
+	_sprint_weight = lerpf(_sprint_weight, 1.0 if m["sprinting"] else 0.0, 1.0 - exp(-dt * 8.0))
+	var stance_scale := 0.4 if stance == 2 else (0.65 if stance == 1 else 1.0)
+	var bob_amt := _gait_weight * bob_mult * stance_scale * (1.0 - _ads * 0.85)
+	var bob := Vector3(sin(_bob_t) * 0.014, cos(_bob_t * 2.0) * 0.012, 0) * bob_amt * (1.0 + _sprint_weight * 0.45)
+	if grounded and not _was_grounded and _last_vertical < -1.0:
+		_landing = clampf(-_last_vertical / 10.0, 0.0, 1.0)
+	_was_grounded = grounded
+	_last_vertical = player.velocity.y
+	_landing = move_toward(_landing, 0.0, dt * 4.0)
+	var local_velocity := player.global_basis.inverse() * player.velocity
+	_move_lean = lerpf(_move_lean, clampf(-local_velocity.x / 5.6, -1.0, 1.0), 1.0 - exp(-dt * 9.0))
+	_breath_t = fposmod(_breath_t + dt * 1.6, TAU)
 	# look sway (weapon lags behind mouse)
 	var dyaw := wrapf(controller.yaw - _last_yaw, -PI, PI)
 	var dpitch: float = controller.pitch - _last_pitch
@@ -156,7 +178,8 @@ func _process(dt: float) -> void:
 	_shake = move_toward(_shake, 0.0, dt * 2.0)
 	var shake_v := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _shake * 0.02 * bob_mult
 	camera.rotation = Vector3(controller.pitch + _kick_rot.x * _kick * 0.25, 0, _kick_rot.z * _kick * 0.3) + shake_v
-	camera.position = bob * 0.5
+	camera.position = bob * 0.5 + Vector3(0, -_landing * 0.045 * bob_mult, 0)
+	camera.rotation.z += _move_lean * 0.018 * bob_mult * (1.0 - _ads)
 	# view model placement
 	if _vm:
 		var sight_y: float = _vm.get_node("Sight").position.y
@@ -164,7 +187,7 @@ func _process(dt: float) -> void:
 		var hip: Vector3 = PISTOL_POS if def.get("model", "") == "pistol" else HIP_POS
 		var pos := hip.lerp(ads_pos, _ads)
 		var rot := HIP_ROT * (1.0 - _ads)
-		var sprint_blend := 1.0 if m["sprinting"] else 0.0
+		var sprint_blend := _sprint_weight
 		pos = pos.lerp(SPRINT_POS, sprint_blend * 0.9)
 		rot = rot.lerp(SPRINT_ROT, sprint_blend * 0.9)
 		var reload_left: float = player.inv_mirror.get("reload_left", 0.0)
@@ -183,7 +206,7 @@ func _process(dt: float) -> void:
 		pos += Vector3(0, -0.3 * _switch_anim, 0)
 		pos += Vector3(0, 0, 0.05 * _kick)
 		pos += Vector3(-_sway.x * 0.3, _sway.y * 0.3, 0) * (1.0 - _ads * 0.7)
-		pos += Vector3(bob.x, -bob.y, 0)
+		pos += Vector3(bob.x, -bob.y - _landing * 0.055 * bob_mult + sin(_breath_t) * 0.003 * bob_mult * (1.0 - _gait_weight), 0)
 		_vm_anchor.position = _vm_anchor.position.lerp(pos, min(1.0, dt * 18.0))
 		var target_rot := rot + Vector3(_kick * 0.08, _sway.x * 1.5, _sway.x * 1.0)
 		_vm_anchor.rotation = _vm_anchor.rotation.lerp(target_rot, min(1.0, dt * 14.0))
@@ -198,7 +221,8 @@ func _process(dt: float) -> void:
 		_fp_arms.pose_fp(dt, wr, wl)
 	# muzzle flash
 	_flash_t -= dt
-	_flash.light_energy = 3.0 if _flash_t > 0.0 else 0.0
+	_flash.light_energy = 4.0 * clampf(_flash_t / 0.05, 0.0, 1.0) if _pivot.visible else 0.0
 	if _flash_mesh:
 		_flash_mesh.visible = _flash_t > 0.0
-		_flash_mesh.scale = Vector3.ONE * randf_range(0.8, 1.4)
+		if _flash_t > 0.0:
+			_flash_mesh.scale = Vector3.ONE * randf_range(0.95, 1.65)

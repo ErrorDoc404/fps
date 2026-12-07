@@ -6,6 +6,7 @@ var model: SoldierModel
 var tag: Label3D
 var _last_pos := Vector3.ZERO
 var _weapon := ""
+var _move_local := Vector2.ZERO
 
 func _ready() -> void:
 	var c: Array = GameData.klass(player.class_id).get("color", [0.8, 0.8, 0.8])
@@ -33,12 +34,18 @@ func on_fire() -> void:
 	model.kick()
 
 func _process(dt: float) -> void:
-	var speed := (player.global_position - _last_pos).length() / maxf(dt, 0.001)
+	var displacement := player.global_position - _last_pos
 	_last_pos = player.global_position
+	var motion := Vector3.ZERO
+	if displacement.length() < 2.0:
+		motion = player.global_basis.inverse() * (displacement / maxf(dt, 0.001))
+	var local_motion := Vector2(-motion.x, -motion.z).limit_length(6.5)
+	_move_local = _move_local.lerp(local_motion, 1.0 - exp(-dt * 12.0))
+	var speed := _move_local.length()
 	var state := "alive"
 	if player.is_downed_net(): state = "downed"
 	elif player.is_eliminated_net(): state = "dead"
-	model.pose(dt, int(player.motor["stance"]), player.pitch, speed, state)
+	model.pose(dt, int(player.motor["stance"]), player.pitch, speed, state, _move_local)
 	model.set_gun_visible(state == "alive")
 	if player.net.get("weapon", "") != "" and player.net["weapon"] != _weapon:
 		_weapon = player.net["weapon"]

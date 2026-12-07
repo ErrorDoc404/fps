@@ -82,7 +82,15 @@ static func step(body: CharacterBody3D, st: Dictionary, inp: Dictionary, dt: flo
 	var target := wish * speed
 	var vel := body.velocity
 	var accel: float = r["accel"] if body.is_on_floor() else r["air_accel"]
-	var hv := Vector2(vel.x, vel.z).move_toward(Vector2(target.x, target.z), accel * speed * dt)
+	# Separate braking from acceleration while preserving configured top speeds.
+	var horizontal := Vector2(vel.x, vel.z)
+	var desired := Vector2(target.x, target.z)
+	if body.is_on_floor():
+		if desired.length_squared() < 0.0001:
+			accel *= 1.35
+		elif horizontal.dot(desired) < 0.0:
+			accel *= 1.2
+	var hv := horizontal.move_toward(desired, accel * speed * dt)
 	vel.x = hv.x
 	vel.z = hv.y
 

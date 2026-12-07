@@ -29,8 +29,8 @@ func impact(pos: Vector3, normal: Vector3) -> void:
 	var p := CPUParticles3D.new()
 	p.one_shot = true
 	p.emitting = true
-	p.amount = 10
-	p.lifetime = 0.5
+	p.amount = 14
+	p.lifetime = 0.42
 	p.explosiveness = 1.0
 	p.direction = normal
 	p.spread = 35.0
@@ -49,6 +49,8 @@ func impact(pos: Vector3, normal: Vector3) -> void:
 	add_child(p)
 	p.global_position = pos
 	get_tree().create_timer(1.0).timeout.connect(p.queue_free)
+	_burst(pos, normal, 8, 0.22, 4.0, Color(1.0, 0.67, 0.25, 0.9), 0.045)
+	_burst(pos, normal, 6, 0.7, 0.7, Color(0.59, 0.54, 0.47, 0.45), 0.3)
 	Sfx.play_3d("impact", pos, -12.0)
 
 func throwable(id: int, kind: String, pos: Vector3, vel: Vector3) -> void:
@@ -69,26 +71,95 @@ func detonate(id: int, kind: String, pos: Vector3) -> void:
 		var tw := create_tween()
 		tw.tween_property(l, "light_energy", 0.0, 0.4)
 		tw.tween_callback(l.queue_free)
+		_burst(pos + Vector3.UP * 0.2, Vector3.UP, 16, 0.35, 4.5, Color(1.0, 0.85, 0.5, 0.85), 0.06)
 		Sfx.play_3d("bang", pos, 2.0)
 	else:
 		Sfx.play_3d("smoke", pos, -2.0)
 
+## Soft radial billboards, compatible with Forward+ and Compatibility.
+var _soft_texture: GradientTexture2D
+
+func _soft_material(tint: Color, additive := false) -> StandardMaterial3D:
+	if _soft_texture == null:
+		var gradient := Gradient.new()
+		gradient.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+		gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.7), Color(1, 1, 1, 0)])
+		_soft_texture = GradientTexture2D.new()
+		_soft_texture.gradient = gradient
+		_soft_texture.width = 64
+		_soft_texture.height = 64
+		_soft_texture.fill = GradientTexture2D.FILL_RADIAL
+		_soft_texture.fill_from = Vector2(0.5, 0.5)
+		_soft_texture.fill_to = Vector2(1.0, 0.5)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _soft_texture
+	mat.albedo_color = tint
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	if additive:
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	return mat
+
+func _burst(pos: Vector3, normal: Vector3, count: int, life: float, speed: float, tint: Color, size: float, additive := false) -> void:
+	var particles := CPUParticles3D.new()
+	particles.emitting = false
+	particles.one_shot = true
+	particles.amount = count
+	particles.lifetime = life
+	particles.explosiveness = 1.0
+	particles.direction = normal.normalized() if normal.length_squared() > 0.001 else Vector3.UP
+	particles.spread = 45.0
+	particles.initial_velocity_min = speed * 0.4
+	particles.initial_velocity_max = speed
+	particles.gravity = Vector3(0, -3.0 if size < 0.1 else 0.35, 0)
+	particles.scale_amount_min = 0.5
+	particles.scale_amount_max = 1.5
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * size
+	particles.mesh = quad
+	particles.material_override = _soft_material(tint, additive or size < 0.1)
+	particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(particles)
+	particles.global_position = pos
+	particles.emitting = true
+	get_tree().create_timer(life + 0.2).timeout.connect(particles.queue_free)
+
+func muzzle(pos: Vector3, direction: Vector3) -> void:
+	_burst(pos, direction, 3, 0.08, 1.2, Color(1.0, 0.75, 0.3, 0.9), 0.26, true)
+
 func smoke(pos: Vector3, radius: float, duration: float) -> void:
-	var root := Node3D.new()
-	add_child(root)
-	root.global_position = pos
+	if duration <= 0.0 or radius <= 0.0:
+		return
+	var cloud := Node3D.new()
+	add_child(cloud)
+	cloud.global_position = pos
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(pos.x * 100) ^ int(pos.z * 100)
-	for i in range(14):
-		var s := Geo.sphere(radius * rng.randf_range(0.35, 0.6), Color(0.78, 0.78, 0.76, 0.9), Vector3(rng.randf_range(-1, 1) * radius * 0.6, rng.randf_range(-0.8, 1.4), rng.randf_range(-1, 1) * radius * 0.6), root)
-		s.material_override = Geo.mat(Color(0.78, 0.78, 0.76, 0.92), 1.0)
-		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		s.scale = Vector3.ONE * 0.1
-		create_tween().tween_property(s, "scale", Vector3.ONE, 1.5)
-	var tw := create_tween()
-	tw.tween_interval(max(duration - 2.0, 0.1))
-	tw.tween_property(root, "scale", Vector3.ONE * 0.01, 2.0)
-	tw.tween_callback(root.queue_free)
+	var material := _soft_material(Color(0.65, 0.66, 0.64, 0.85))
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	var grow_time := minf(1.1, duration * 0.35)
+	for i in range(30):
+		var puff := MeshInstance3D.new()
+		puff.mesh = quad
+		puff.material_override = material
+		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var angle := rng.randf_range(0, TAU)
+		var distance := sqrt(rng.randf()) * radius * 0.68
+		var target := Vector3(cos(angle) * distance, rng.randf_range(0.25, 1.8), sin(angle) * distance)
+		var puff_size := radius * rng.randf_range(0.85, 1.5)
+		puff.position = target * 0.15
+		puff.scale = Vector3.ONE * puff_size * 0.15
+		cloud.add_child(puff)
+		var spread := cloud.create_tween().set_parallel(true)
+		spread.tween_property(puff, "position", target, grow_time)
+		spread.tween_property(puff, "scale", Vector3.ONE * puff_size, grow_time)
+	var fade_time := minf(1.4, duration * 0.4)
+	var fade := cloud.create_tween()
+	fade.tween_interval(maxf(0.0, duration - fade_time))
+	fade.tween_property(material, "albedo_color:a", 0.0, fade_time)
+	fade.tween_callback(cloud.queue_free)
 
 func helicopter(at: Vector3) -> void:
 	if _heli:
