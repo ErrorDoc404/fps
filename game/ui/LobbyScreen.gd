@@ -236,7 +236,7 @@ func _refresh(st: Dictionary) -> void:
 		_loadout.add_child(row)
 	# operations
 	_clear(_ops)
-	for id in ["op01", "op02", "op03", "op04", "op05", "op06", "op07"]:
+	for id in ["op01", "op01x", "op02", "op03", "op04", "op05", "op06", "op07"]:
 		var m := GameData.mission(id)
 		var playable: bool = m.get("playable", false)
 		var b := Button.new()

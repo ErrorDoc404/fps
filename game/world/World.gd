@@ -50,6 +50,8 @@ func _build_map(with_visuals: bool) -> void:
 	_map_root.name = "Map"
 	_nav.add_child(_map_root)
 	match mission.get("map", "industrial"):
+		"megacomplex":
+			map_info = MegacomplexMap.new().build(_map_root)
 		_:
 			map_info = IndustrialMap.new().build(_map_root)
 	for n in ["Players", "Enemies", "Projectiles"]:
@@ -149,7 +151,7 @@ func setup(r: Room, mid: String, sid: String) -> void:
 	_build_map(false)
 	var nm := NavigationMesh.new()
 	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
-	nm.cell_size = 0.25
+	nm.cell_size = 0.5 if mission.get("map", "") == "megacomplex" else 0.25
 	nm.cell_height = 0.25
 	nm.agent_radius = 0.4
 	nm.agent_height = 1.8
@@ -727,6 +729,10 @@ func get_objective_markers() -> Array:
 		var pos := Vector3.INF
 		var kind := "objective"
 		if o["type"] == "extraction":
+			if map_info.has("extraction_sites"):
+				for site in map_info["extraction_sites"]:
+					out.append({"id": id + ":" + String(site), "pos": map_info["extraction_sites"][site], "kind": "extract", "name": "Extraction " + String(site).replace("extract_", "").replace("extraction_zone", "alpha").capitalize(), "primary": true})
+				continue
 			pos = map_info["extraction"]
 			kind = "extract"
 		elif o["target"] != "":

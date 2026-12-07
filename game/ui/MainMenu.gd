@@ -70,7 +70,7 @@ func _operations_panel() -> Control:
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(UiKit.header("Operations"))
-	for id in ["op01", "op02", "op03", "op04", "op05", "op06", "op07"]:
+	for id in ["op01", "op01x", "op02", "op03", "op04", "op05", "op06", "op07"]:
 		var m := GameData.mission(id)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
@@ -83,7 +83,7 @@ func _operations_panel() -> Control:
 		col.add_child(d)
 		row.add_child(col)
 		v.add_child(row)
-	v.add_child(UiKit.label("Only OP-01 is deployable in this build. Further operations unlock in campaign milestone M6.", 14, UiKit.ACCENT))
+	v.add_child(UiKit.label("OP-01 and OP-01X are deployable. Other operations are planned.", 14, UiKit.ACCENT))
 	return p
 
 func _equipment_panel() -> Control:

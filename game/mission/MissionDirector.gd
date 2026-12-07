@@ -13,6 +13,7 @@ var _zone_had_enemies := {}
 var _all_down_t := 0.0
 var _end_reason := ""
 var _extract_t := 0.0
+var _selected_extraction := ""
 var _started_at := 0.0
 
 func _init(w: Node, m: Dictionary) -> void:
@@ -176,12 +177,23 @@ func _tick_extraction(o: Dictionary, dt: float) -> void:
 	for p in world.players.values():
 		if p.connected and not p.health.is_eliminated:
 			active.append(p)
-	var inside := _players_in(o["zone"])
-	var ok := not active.is_empty()
-	for p in active:
-		if not inside.has(p) or p.health.is_downed:
-			ok = false
+	var inside := []
+	var selected := ""
+	for zone in o.get("alternate_zones", [o["zone"]]):
+		var candidates := _players_in(zone)
+		var valid := not active.is_empty()
+		for p in active:
+			if not candidates.has(p) or p.health.is_downed:
+				valid = false
+		if valid:
+			inside = candidates
+			selected = zone
+			break
+	var ok := selected != ""
 	if ok:
+		if selected != _selected_extraction:
+			_progress[id] = 0.0
+			_selected_extraction = selected
 		_progress[id] = min(1.0, _progress[id] + dt / float(o.get("hold_time", 8.0)))
 		if _progress[id] >= 1.0:
 			for p in inside:
