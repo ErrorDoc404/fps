@@ -11025,12 +11025,12 @@ position = Vector3(-449, 0, 340)
 metadata/spawn_anchor = true
 
 [node name="commanddata_1226" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(45, 1, -218)
+position = Vector3(45, 1, -214)
 metadata/target_id = "command_data"
 metadata/target_label = "Recover command intelligence"
 
 [node name="ObjectiveDesk_1227" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(45, 0.425, -218)
+position = Vector3(45, 0.425, -214)
 collision_layer = 1
 collision_mask = 0
 
@@ -11041,16 +11041,16 @@ shape = SubResource("R315")
 mesh = SubResource("R314")
 
 [node name="TerminalScreen_1228" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(45, 1.02, -218)
+position = Vector3(45, 1.02, -214)
 mesh = SubResource("R316")
 
 [node name="airdefense_1229" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(-300, 1, -225)
+position = Vector3(-300, 1, -221)
 metadata/target_id = "air_defense"
 metadata/target_label = "Disable communications console"
 
 [node name="ObjectiveDesk_1230" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(-300, 0.425, -225)
+position = Vector3(-300, 0.425, -221)
 collision_layer = 1
 collision_mask = 0
 
@@ -11061,7 +11061,7 @@ shape = SubResource("R315")
 mesh = SubResource("R314")
 
 [node name="TerminalScreen_1231" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(-300, 1.02, -225)
+position = Vector3(-300, 1.02, -221)
 mesh = SubResource("R316")
 
 [node name="supplyrecords_1232" type="Marker3D" parent="MissionMarkers"]

@@ -7495,12 +7495,12 @@ position = Vector3(-278, 0, 252)
 metadata/spawn_anchor = true
 
 [node name="relaycontrol_787" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(-135, 1, -135)
+position = Vector3(-135, 1, -131)
 metadata/target_id = "relay_control"
 metadata/target_label = "Disable relay control"
 
 [node name="ObjectiveDesk_788" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(-135, 0.425, -135)
+position = Vector3(-135, 0.425, -131)
 collision_layer = 1
 collision_mask = 0
 
@@ -7511,16 +7511,16 @@ shape = SubResource("R243")
 mesh = SubResource("R242")
 
 [node name="TerminalScreen_789" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(-135, 1.02, -135)
+position = Vector3(-135, 1.02, -131)
 mesh = SubResource("R244")
 
 [node name="uplinkdata_790" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(125, 1, -85)
+position = Vector3(125, 1, -81)
 metadata/target_id = "uplink_data"
 metadata/target_label = "Recover uplink logs"
 
 [node name="ObjectiveDesk_791" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(125, 0.425, -85)
+position = Vector3(125, 0.425, -81)
 collision_layer = 1
 collision_mask = 0
 
@@ -7531,7 +7531,7 @@ shape = SubResource("R243")
 mesh = SubResource("R242")
 
 [node name="TerminalScreen_792" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(125, 1.02, -85)
+position = Vector3(125, 1.02, -81)
 mesh = SubResource("R244")
 
 [node name="backuppower_793" type="Marker3D" parent="MissionMarkers"]

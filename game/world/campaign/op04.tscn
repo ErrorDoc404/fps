@@ -8306,12 +8306,12 @@ position = Vector3(-300, 0, 275)
 metadata/spawn_anchor = true
 
 [node name="researchdata_873" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(-108, 1, -105)
+position = Vector3(-108, 1, -101)
 metadata/target_id = "research_data"
 metadata/target_label = "Recover research archives"
 
 [node name="ObjectiveDesk_874" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(-108, 0.425, -105)
+position = Vector3(-108, 0.425, -101)
 collision_layer = 1
 collision_mask = 0
 
@@ -8322,16 +8322,16 @@ shape = SubResource("R269")
 mesh = SubResource("R268")
 
 [node name="TerminalScreen_875" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(-108, 1.02, -105)
+position = Vector3(-108, 1.02, -101)
 mesh = SubResource("R270")
 
 [node name="distressrecords_876" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(132, 1, -142)
+position = Vector3(132, 1, -138)
 metadata/target_id = "distress_records"
 metadata/target_label = "Locate distress records"
 
 [node name="ObjectiveDesk_877" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(132, 0.425, -142)
+position = Vector3(132, 0.425, -138)
 collision_layer = 1
 collision_mask = 0
 
@@ -8342,16 +8342,16 @@ shape = SubResource("R269")
 mesh = SubResource("R268")
 
 [node name="TerminalScreen_878" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(132, 1.02, -142)
+position = Vector3(132, 1.02, -138)
 mesh = SubResource("R270")
 
 [node name="weatherlogs_879" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(210, 1, 115)
+position = Vector3(210, 1, 119)
 metadata/target_id = "weather_logs"
 metadata/target_label = "Retrieve weather station logs"
 
 [node name="ObjectiveDesk_880" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(210, 0.425, 115)
+position = Vector3(210, 0.425, 119)
 collision_layer = 1
 collision_mask = 0
 
@@ -8362,7 +8362,7 @@ shape = SubResource("R269")
 mesh = SubResource("R268")
 
 [node name="TerminalScreen_881" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(210, 1.02, 115)
+position = Vector3(210, 1.02, 119)
 mesh = SubResource("R270")
 
 [node name="extractionzone_882" type="Marker3D" parent="MissionMarkers"]

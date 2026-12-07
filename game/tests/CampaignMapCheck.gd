@@ -12,7 +12,8 @@ func _ready() -> void:
 		var data := CampaignMap.build(root,id,false)
 		var mission := GameData.mission(id)
 		check(id+" enabled",mission.get("playable",false))
-		check(id+" large map",(data["bounds"] as Rect2).size.x>=600)
+		var bounds: Rect2 = data["bounds"]
+		check(id+" large map",bounds.size.x>=600)
 		for o in mission["objectives"]:
 			if o.has("target"):
 				check(id+" target "+o["target"],data["interactables"].has(o["target"]))

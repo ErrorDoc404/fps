@@ -11636,12 +11636,12 @@ position = Vector3(-345, 0, 333)
 metadata/spawn_anchor = true
 
 [node name="commandarchive_1258" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(-112, 1, -125)
+position = Vector3(-112, 1, -121)
 metadata/target_id = "command_archive"
 metadata/target_label = "Recover Dominion command archive"
 
 [node name="ObjectiveDesk_1259" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(-112, 0.425, -125)
+position = Vector3(-112, 0.425, -121)
 collision_layer = 1
 collision_mask = 0
 
@@ -11652,16 +11652,16 @@ shape = SubResource("R330")
 mesh = SubResource("R329")
 
 [node name="TerminalScreen_1260" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(-112, 1.02, -125)
+position = Vector3(-112, 1.02, -121)
 mesh = SubResource("R331")
 
 [node name="networkcore_1261" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(100, 1, -105)
+position = Vector3(100, 1, -101)
 metadata/target_id = "network_core"
 metadata/target_label = "Disable the command network"
 
 [node name="ObjectiveDesk_1262" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(100, 0.425, -105)
+position = Vector3(100, 0.425, -101)
 collision_layer = 1
 collision_mask = 0
 
@@ -11672,16 +11672,16 @@ shape = SubResource("R330")
 mesh = SubResource("R329")
 
 [node name="TerminalScreen_1263" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(100, 1.02, -105)
+position = Vector3(100, 1.02, -101)
 mesh = SubResource("R331")
 
 [node name="communications_1264" type="Marker3D" parent="MissionMarkers"]
-position = Vector3(220, 1, 160)
+position = Vector3(220, 1, 164)
 metadata/target_id = "communications"
 metadata/target_label = "Recover communications records"
 
 [node name="ObjectiveDesk_1265" type="StaticBody3D" parent="MissionMarkers"]
-position = Vector3(220, 0.425, 160)
+position = Vector3(220, 0.425, 164)
 collision_layer = 1
 collision_mask = 0
 
@@ -11692,7 +11692,7 @@ shape = SubResource("R330")
 mesh = SubResource("R329")
 
 [node name="TerminalScreen_1266" type="MeshInstance3D" parent="MissionMarkers"]
-position = Vector3(220, 1.02, 160)
+position = Vector3(220, 1.02, 164)
 mesh = SubResource("R331")
 
 [node name="extractionzone_1267" type="Marker3D" parent="MissionMarkers"]
