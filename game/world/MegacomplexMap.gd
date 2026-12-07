@@ -130,7 +130,22 @@ func _mezzanine(center: Vector2, size: Vector2, title: String) -> void:
 		_solid(Vector3(0.15,1,3.3),Vector3(x+6.9,y+0.5,z+s*3.35),metal,0.0,false)
 	for at in [Vector3(x-6.5,y*0.5,z-4.5),Vector3(x+6.5,y*0.5,z-4.5),Vector3(x-6.5,y*0.5,z+4.5)]:
 		_solid(Vector3(0.22,y,0.22),at,metal,0.0,false)
-	_solid(Vector3(2.2,1.05,1.1),Vector3(x-3,y+0.525,z-2.4),func(): return Mat.painted(Color(0.45,0.48,0.42)),0.0,false)
+	# Enclosed observation room with two independent door openings; deck routes stay clear.
+	var office_mat := func(): return Mat.painted(Color(0.61,0.62,0.56),0.85)
+	_solid(Vector3(5.6,2.3,0.16),Vector3(x-3.5,y+1.15,z-4.5),office_mat,0.0,false)
+	_solid(Vector3(0.16,2.3,3.9),Vector3(x-6.3,y+1.15,z-2.55),office_mat,0.0,false)
+	for segment in [[-6.3,-4.8],[-3.1,-0.7]]:
+		var a: float = segment[0]
+		var b: float = segment[1]
+		_solid(Vector3(b-a,2.3,0.16),Vector3(x+(a+b)*0.5,y+1.15,z-0.6),office_mat,0.0,false)
+	for segment in [[-4.5,-3.3],[-1.6,-0.6]]:
+		var a: float = segment[0]
+		var b: float = segment[1]
+		_solid(Vector3(0.16,2.3,b-a),Vector3(x-0.7,y+1.15,z+(a+b)*0.5),office_mat,0.0,false)
+	_solid(Vector3(2.2,0.85,0.9),Vector3(x-3.4,y+0.425,z-3.75),func(): return Mat.wood(),0.0,false)
+	if V:
+		Geo.part(root,Vector3(0.5,0.28,0.08),Vector3(x-3.4,y+1.0,z-3.85),Mat.emissive(Color(0.26,0.48,0.40),0.7),Vector3.ZERO,0.01)
+		Geo.part(root,Vector3(1.8,0.12,0.18),Vector3(x-3.95,y+2.05,z-0.6),Mat.emissive(Color(0.85,0.76,0.43),0.8),Vector3.ZERO,0.0)
 	if V:
 		_sign("UPPER / "+title,Vector3(x,y+1.8,z-4.5))
 	info["upper_decks"] = info.get("upper_decks", [])
@@ -285,10 +300,12 @@ func _underground() -> void:
 		info["tunnel_footprints"].append([x,0,5.5,390,0.0])
 		for side in [-1.0,1.0]:
 			var wx: float = x+side*2.95
-			# Cut inner side walls for the central east-west connector.
+			# Three cross-connectors form loops instead of a single underground choke point.
 			if x*side < 0:
-				for z in [-99.0,99.0]:
-					_solid(Vector3(0.4,4.5,192),Vector3(wx,-2.25,z),wall_mat,0.0,false,0.0)
+				for segment in [[-195.0,-113.0],[-107.0,-3.0],[3.0,107.0],[113.0,195.0]]:
+					var start_z: float = segment[0]
+					var end_z: float = segment[1]
+					_solid(Vector3(0.4,4.5,end_z-start_z),Vector3(wx,-2.25,(start_z+end_z)*0.5),wall_mat,0.0,false,0.0)
 			else:
 				_solid(Vector3(0.4,4.5,390),Vector3(wx,-2.25,0),wall_mat,0.0,false,0.0)
 			for z in [-183.0,183.0]:
@@ -303,14 +320,16 @@ func _underground() -> void:
 		if V:
 			for z in range(-156,157,24):
 				_tunnel_lamp(Vector3(x,-1.25,z))
-	_solid(Vector3(226.5,0.35,6),Vector3(0,-4.675,0),floor_mat,0.0,false,0.0)
-	info["tunnel_footprints"].append([0,0,232,6,0.0])
-	for z in [-3.2,3.2]:
-		_solid(Vector3(226.5,3.5,0.4),Vector3(0,-2.75,z),wall_mat,0.0,false,0.0)
-	if V:
-		for x in range(-104,105,24):
-			_tunnel_lamp(Vector3(x,-1.25,0))
-		_sign("WEST / EAST CONNECTOR",Vector3(0,-1.6,2.9))
+	for connector in [-110.0,0.0,110.0]:
+		_solid(Vector3(226.5,0.35,6),Vector3(0,-4.675,connector),floor_mat,0.0,false,0.0)
+		info["tunnel_footprints"].append([0,connector,232,6,0.0])
+		for offset in [-3.2,3.2]:
+			_solid(Vector3(226.5,3.5,0.4),Vector3(0,-2.75,connector+offset),wall_mat,0.0,false,0.0)
+		if V:
+			for x in range(-104,105,24):
+				_tunnel_lamp(Vector3(x,-1.25,connector))
+			var district := "NORTH" if connector<0 else ("SOUTH" if connector>0 else "CENTRAL")
+			_sign(district+" / WEST - EAST",Vector3(0,-1.6,connector+2.9))
 	# A few service cabinets create landmarks, but leave a continuous walking lane.
 	for x in [-116.0,116.0]:
 		for z in [-120.0,-48.0,48.0,120.0]:

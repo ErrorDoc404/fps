@@ -34,7 +34,7 @@ func _ready() -> void:
 		var sample := entry+Vector3(0,0,inward*12.0)
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(sample+Vector3.UP*2,sample-Vector3.UP*6,1))
 		check("ramp "+str(entry),not hit.is_empty() and absf(float(hit.get("position",Vector3.INF).y)+2.25)<0.25)
-	for at in [Vector3(-116,-4.5,0),Vector3(0,-4.5,0),Vector3(116,-4.5,0)]:
+	for at in [Vector3(-116,-4.5,0),Vector3(0,-4.5,-110),Vector3(0,-4.5,0),Vector3(0,-4.5,110),Vector3(116,-4.5,0)]:
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at+Vector3.UP,at-Vector3.UP,1))
 		check("tunnel floor "+str(at),not hit.is_empty() and absf(float(hit.get("position",Vector3.INF).y)+4.5)<0.1)
 	var nav := NavigationMesh.new()
@@ -54,6 +54,9 @@ func _ready() -> void:
 	var nav_map := region.get_navigation_map()
 	var route := NavigationServer3D.map_get_path(nav_map,Vector3(-116,-4.5,-40),Vector3(116,-4.5,40),true)
 	check("connected underground navigation",route.size()>1 and route[route.size()-1].distance_to(Vector3(116,-4.5,40))<2.0)
+	for z in [-110.0,110.0]:
+		var alternate := NavigationServer3D.map_get_path(nav_map,Vector3(-116,-4.5,z),Vector3(116,-4.5,z),true)
+		check("alternate connector "+str(z),alternate.size()>1 and alternate[alternate.size()-1].distance_to(Vector3(116,-4.5,z))<2.0)
 	var surface_route := NavigationServer3D.map_get_path(nav_map,Vector3(-116,0,-200),Vector3(-116,-4.5,-120),true)
 	check("surface-to-underground navigation",surface_route.size()>1 and surface_route[surface_route.size()-1].distance_to(Vector3(-116,-4.5,-120))<2.0)
 	print("Megacomplex checks failed: ",failures)
