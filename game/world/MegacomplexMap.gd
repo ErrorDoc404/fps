@@ -7,7 +7,8 @@ func build(parent: Node3D) -> Dictionary:
 	root = parent
 	rng.seed = 62017
 	info = {"zones": {}, "interactables": {}, "footprints": [], "bounds": Rect2(-300, -300, 600, 600), "extraction": Vector3(-243, 0, -243)}
-	Geo.solid(root, Vector3(620, 1, 620), Vector3(0, -0.5, 0), m(func(): return Mat.ground(Color(0.56, 0.51, 0.42))))
+	_surface_with_openings()
+	_underground()
 	_boundary()
 	_roads()
 	# Factory blocks leave open internal service courts and connectors.
@@ -28,6 +29,7 @@ func build(parent: Node3D) -> Dictionary:
 	_tank_farms()
 	_drainage()
 	_covers()
+	_district_detail()
 	_terminal("factory_intel", Vector3(-63, 0, -53), "Recover factory intelligence")
 	_terminal("power_logs", Vector3(10, 0, -188), "Download power station logs")
 	_terminal("admin_records", Vector3(-170, 0, 114), "Recover administrative records")
@@ -98,20 +100,56 @@ func _hall(center: Vector2, size: Vector2, h: float, title: String, tint: Color,
 				Props.hanging_lamp(root, Vector3(x, h-0.6, z), 4.0, 22.0)
 		for x in range(int(x0+5), int(x1-4), 10):
 			Geo.part(root, Vector3(0.3, 0.6, size.y-0.5), Vector3(x, h-0.42, center.y), Mat.metal(), Vector3.ZERO, 0.02)
-	# Walkable ramp and overlook in the central production hall only.
-	if title == "FACTORY / PRODUCTION":
-		_platform(center, size)
+	# North-west mezzanines with two ramps in the principal halls.
+	if size.x >= 70.0 and size.y >= 55.0 and h >= 6.0:
+		_mezzanine(center, size, title)
+	_furnish(center, size, rooms)
 
-func _platform(center: Vector2, size: Vector2) -> void:
-	var x := center.x - size.x * 0.5 + 8.0
-	var z := center.y - size.y * 0.5 + 10.0
-	_solid(Vector3(9, 0.35, 12), Vector3(x, 3.0, z), func(): return Mat.metal(), 0.0, false)
-	# Inclined collider rather than stairs: CharacterBody3D and navigation can traverse it.
-	var ramp := Geo.solid(root, Vector3(3.0, 0.30, 13.0), Vector3(x, 1.43, z+12.2), m(func(): return Mat.metal()), 0.0)
-	ramp.rotation_degrees.x = 13.0
-	for side in [-1.0, 1.0]:
-		_solid(Vector3(0.15, 1.0, 12), Vector3(x+side*4.4, 3.65, z), func(): return Mat.metal(), 0.0, false)
-	_solid(Vector3(9, 1, 0.15), Vector3(x, 3.65, z-5.9), func(): return Mat.metal(), 0.0, false)
+## Sloped box whose top surface meets both requested endpoints exactly.
+func _slope(a: Vector3, b: Vector3, width: float, thickness: float, mat_f: Callable) -> StaticBody3D:
+	var frame := Basis.looking_at((b-a).normalized(), Vector3.UP)
+	var body := Geo.solid(root, Vector3(width, thickness, a.distance_to(b)), (a+b)*0.5-frame.y*thickness*0.5, m(mat_f), 0.0, 0.0)
+	body.basis = frame
+	return body
+
+func _mezzanine(center: Vector2, size: Vector2, title: String) -> void:
+	var x := center.x-size.x*0.5+11.0
+	var z := center.y-size.y*0.5+8.0
+	var y := 3.1
+	var metal := func(): return Mat.metal(Color(0.40,0.43,0.42),0.7)
+	_solid(Vector3(14,0.22,10),Vector3(x,y-0.11,z),metal,0.0,false,0.0)
+	_slope(Vector3(x,0,z+18),Vector3(x,y,z+5),3.2,0.22,metal)
+	_slope(Vector3(x+20,0,z),Vector3(x+7,y,z),3.2,0.22,metal)
+	for side in [-1.0,1.0]:
+		_slope(Vector3(x+side*1.52,0.8,z+18),Vector3(x+side*1.52,y+0.8,z+5),0.12,0.18,metal)
+		_slope(Vector3(x+20,0.8,z+side*1.52),Vector3(x+7,y+0.8,z+side*1.52),0.12,0.18,metal)
+	_solid(Vector3(14,1,0.15),Vector3(x,y+0.5,z-4.9),metal,0.0,false)
+	_solid(Vector3(0.15,1,10),Vector3(x-6.9,y+0.5,z),metal,0.0,false)
+	for s in [-1.0,1.0]:
+		_solid(Vector3(5.3,1,0.15),Vector3(x+s*4.35,y+0.5,z+4.9),metal,0.0,false)
+		_solid(Vector3(0.15,1,3.3),Vector3(x+6.9,y+0.5,z+s*3.35),metal,0.0,false)
+	for at in [Vector3(x-6.5,y*0.5,z-4.5),Vector3(x+6.5,y*0.5,z-4.5),Vector3(x-6.5,y*0.5,z+4.5)]:
+		_solid(Vector3(0.22,y,0.22),at,metal,0.0,false)
+	_solid(Vector3(2.2,1.05,1.1),Vector3(x-3,y+0.525,z-2.4),func(): return Mat.painted(Color(0.45,0.48,0.42)),0.0,false)
+	if V:
+		_sign("UPPER / "+title,Vector3(x,y+1.8,z-4.5))
+	info["upper_decks"] = info.get("upper_decks", [])
+	info["upper_decks"].append(Vector3(x,y,z))
+
+func _furnish(center: Vector2, size: Vector2, rooms: bool) -> void:
+	# South quadrants stay clear of entrances and upper-level access.
+	for side in [-1.0,1.0]:
+		var x := center.x+side*size.x*0.20
+		var z := center.y+size.y*0.18
+		var at := Vector3(x,0,z)
+		if rooms:
+			_solid(Vector3(2.1,0.85,0.9),at+Vector3.UP*0.425,func(): return Mat.wood())
+			if V:
+				Poly.place(root,"PM/Fbx/SM_Prop_Chair_01.fbx",Props.A,at+Vector3(0,0,1.1),180.0,Vector3(0.65,0,0.65))
+				Geo.part(root,Vector3(0.45,0.26,0.06),at+Vector3.UP*1.0,Mat.painted(Color(0.16,0.18,0.17)))
+		else:
+			_crate(at,1.5)
+			_crate(at+Vector3(2,0,1.5),1.1)
 
 func _crate(pos: Vector3, size: float) -> void:
 	var at := pos + Vector3.UP * size * 0.5
@@ -219,3 +257,108 @@ func _sign(title: String, at: Vector3) -> void:
 	sign.modulate = Color(0.91,0.87,0.71)
 	sign.position = at
 	root.add_child(sign)
+
+# Four 5.5 m-wide ramp openings in the ground. Segmented surface avoids invisible
+# collision ceilings at the tunnel mouths, while preserving the full upper level.
+func _surface_with_openings() -> void:
+	var ground_mat := func(): return Mat.ground(Color(0.56,0.51,0.42))
+	var spans := [-310.0,-118.75,-113.25,113.25,118.75,310.0]
+	for i in range(spans.size()-1):
+		var a: float = spans[i]
+		var b: float = spans[i+1]
+		if i == 1 or i == 3:
+			for strip in [[-310.0,-195.0],[-171.0,171.0],[195.0,310.0]]:
+				var z0: float = strip[0]
+				var z1: float = strip[1]
+				_solid(Vector3(b-a,1,z1-z0),Vector3((a+b)*0.5,-0.5,(z0+z1)*0.5),ground_mat,0.0,false,0.0)
+		else:
+			_solid(Vector3(b-a,1,620),Vector3((a+b)*0.5,-0.5,0),ground_mat,0.0,false,0.0)
+
+func _underground() -> void:
+	var floor_mat := func(): return Mat.concrete(Color(0.48,0.50,0.47))
+	var wall_mat := func(): return Mat.concrete(Color(0.52,0.54,0.50))
+	var rail_mat := func(): return Mat.painted(Color(0.76,0.61,0.19))
+	info["tunnel_footprints"] = []
+	info["tunnel_entries"] = []
+	for x in [-116.0,116.0]:
+		_solid(Vector3(5.5,0.35,390),Vector3(x,-4.675,0),floor_mat,0.0,false,0.0)
+		info["tunnel_footprints"].append([x,0,5.5,390,0.0])
+		for side in [-1.0,1.0]:
+			var wx: float = x+side*2.95
+			# Cut inner side walls for the central east-west connector.
+			if x*side < 0:
+				for z in [-99.0,99.0]:
+					_solid(Vector3(0.4,4.5,192),Vector3(wx,-2.25,z),wall_mat,0.0,false,0.0)
+			else:
+				_solid(Vector3(0.4,4.5,390),Vector3(wx,-2.25,0),wall_mat,0.0,false,0.0)
+			for z in [-183.0,183.0]:
+				_solid(Vector3(0.13,1.0,24),Vector3(x+side*2.85,0.5,z),rail_mat,0.0,false,0.0)
+		for direction in [-1.0,1.0]:
+			var mouth := Vector3(x,0,direction*195.0)
+			var bottom := Vector3(x,-4.5,direction*171.0)
+			_slope(mouth,bottom,5.5,0.24,floor_mat)
+			info["tunnel_entries"].append(mouth)
+			if V:
+				_sign("MAINTENANCE / "+("NORTH" if direction<0 else "SOUTH"),mouth+Vector3(0,2.6,direction*1.0))
+		if V:
+			for z in range(-156,157,24):
+				_tunnel_lamp(Vector3(x,-1.25,z))
+	_solid(Vector3(226.5,0.35,6),Vector3(0,-4.675,0),floor_mat,0.0,false,0.0)
+	info["tunnel_footprints"].append([0,0,232,6,0.0])
+	for z in [-3.2,3.2]:
+		_solid(Vector3(226.5,3.5,0.4),Vector3(0,-2.75,z),wall_mat,0.0,false,0.0)
+	if V:
+		for x in range(-104,105,24):
+			_tunnel_lamp(Vector3(x,-1.25,0))
+		_sign("WEST / EAST CONNECTOR",Vector3(0,-1.6,2.9))
+	# A few service cabinets create landmarks, but leave a continuous walking lane.
+	for x in [-116.0,116.0]:
+		for z in [-120.0,-48.0,48.0,120.0]:
+			_solid(Vector3(0.7,1.8,2.0),Vector3(x+1.9,-3.6,z),func(): return Mat.painted(Color(0.31,0.38,0.33)),0.0,false)
+
+func _tunnel_lamp(at: Vector3) -> void:
+	Geo.part(root,Vector3(0.8,0.08,0.2),at,Mat.emissive(Color(0.86,0.91,1.0),2.5),Vector3.ZERO,0.0)
+	var light := OmniLight3D.new()
+	light.position = at-Vector3.UP*0.2
+	light.light_color = Color(0.76,0.84,1.0)
+	light.light_energy = 2.5
+	light.omni_range = 14.0
+	root.add_child(light)
+
+func _district_detail() -> void:
+	# Reuse supplied POLYGON assets; substantial props receive the same collider on server.
+	for at in [Vector3(-145,0,-138),Vector3(186,0,-66),Vector3(190,0,158),Vector3(-205,0,153),Vector3(65,0,102),Vector3(-66,0,105)]:
+		_block(Vector3(2.4,1.6,5.5),at+Vector3.UP*1.1)
+		if V:
+			Props.truck(_node(at+Vector3.UP*1.35),Color(0.44,0.48,0.39))
+	for at in [Vector3(-135,0,-100),Vector3(145,0,-108),Vector3(-145,0,170),Vector3(145,0,177),Vector3(-75,0,95),Vector3(80,0,-105),Vector3(95,0,55),Vector3(-95,0,60),Vector3(255,0,155),Vector3(-255,0,155)]:
+		_block(Vector3(0.35,6,0.35),at+Vector3.UP*3,0.0,false)
+		if V:
+			Props.light_pole(_node(at),6.0)
+			var lamp := OmniLight3D.new()
+			lamp.position = at+Vector3(0,5.5,0)
+			lamp.light_color = Color(1.0,0.84,0.60)
+			lamp.light_energy = 2.0
+			lamp.omni_range = 19.0
+			root.add_child(lamp)
+	if not V:
+		return
+	var detail_rng := RandomNumberGenerator.new()
+	detail_rng.seed = 62018
+	# Local surface wear in empty apron bands, not random obstacles in paths.
+	for z in [88.0,213.0,-112.0]:
+		for i in range(18):
+			var x := detail_rng.randf_range(-95,95)
+			var w := detail_rng.randf_range(0.5,2.1)
+			Geo.part(root,Vector3(w,0.012,w*0.6),Vector3(x,0.047,z+detail_rng.randf_range(-2,2)),Mat.painted(Color(0.27,0.27,0.25),1.0),Vector3(0,detail_rng.randf_range(0,180),0),0.0)
+	for x in [-280.0,280.0]:
+		for z in range(-245,246,28):
+			var asset := "PM/Fbx/SM_Env_Bush_Small_01.fbx" if z%3==0 else "PM/Fbx/SM_Env_Rock_01.fbx"
+			if Poly.available(asset):
+				Poly.place(root,asset,Props.A,Vector3(x,0,z),detail_rng.randf_range(0,360))
+	for i in range(16):
+		var angle := TAU*i/16.0
+		var asset: String = ["PM/Fbx/SM_Env_Mountain_01.fbx","PM/Fbx/SM_Env_Mountain_02.fbx","PM/Fbx/SM_Env_Mountain_03.fbx"][i%3]
+		if Poly.available(asset):
+			var ridge := Poly.place(root,asset,Props.A,Vector3(cos(angle)*380,-1,sin(angle)*380),rad_to_deg(angle))
+			ridge.scale *= 2.0

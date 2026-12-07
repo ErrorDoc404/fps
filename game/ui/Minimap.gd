@@ -28,19 +28,22 @@ func _draw() -> void:
 	draw_circle(c, r, Color(0.03, 0.05, 0.04, 0.78))
 	var yaw := lp.rotation.y
 	var center := lp.global_position
-	for f in world.map_info.get("footprints", []):
+	var underground := center.y < -1.5 and world.map_info.has("tunnel_footprints")
+	var footprints: Array = world.map_info.get("tunnel_footprints" if underground else "footprints", [])
+	for f in footprints:
+		# Bounding-circle cull also keeps long walls / tunnels visible when their corners are offscreen.
+		var extent := Vector2(float(f[2]),float(f[3])).length()*0.5
+		if Vector2(float(f[0])-center.x,float(f[1])-center.z).length() > RANGE*1.4+extent:
+			continue
 		var pts := PackedVector2Array()
 		var hx: float = f[2] * 0.5
 		var hz: float = f[3] * 0.5
 		for corner in [Vector2(-hx, -hz), Vector2(hx, -hz), Vector2(hx, hz), Vector2(-hx, hz)]:
 			var w: Vector2 = corner.rotated(-f[4]) + Vector2(f[0], f[1])
 			pts.append(_to_map(Vector3(w.x, 0, w.y), center, yaw, r))
-		var inside := false
-		for p in pts:
-			if p.distance_to(c) < r * 1.4:
-				inside = true
-		if inside:
-			draw_colored_polygon(pts, Color(0.55, 0.6, 0.5, 0.45))
+		draw_colored_polygon(pts, Color(0.55, 0.6, 0.5, 0.45))
+	if underground:
+		draw_string(UiKit.font(true),Vector2(10,size.y-12),"B1 / SERVICE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,UiKit.ACCENT)
 	var obj_tex := UiKit.tex(UiKit.ICON_MAP_OBJ)
 	for mp in world.get_objective_markers():
 		var m := _to_map(mp["pos"], center, yaw, r)

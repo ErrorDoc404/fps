@@ -1,7 +1,18 @@
-# Vessk Industrial Megacomplex — initial blockout
+# Vessk Industrial Megacomplex — Design A development build
 
-OP-01X is a separate 600 × 600 m operation. OP-01 remains intact. Select OP-01X from the squad lobby.
+OP-01X is a separate 600 × 600 m operation. Select it in the squad lobby. OP-01 remains intact.
 
-Includes interconnected industrial halls, rail yard, power control, loading docks, fuel tanks, administration, three warehouse buildings, service roads, four-sided building entrances, a ramp and overlook, and a surface drainage corridor. The two primary intel objectives are available in either order; three optional objectives and three alternative squad extraction zones are available. Alpha is the helicopter presentation site; Bravo and Charlie currently use ground extraction.
+## Geometry and mission
+- 11 industrial halls, three warehouses, rail yard, power control, loading docks, fuel tanks, administration, four-sided building entrances, service roads and surface drainage corridor.
+- Four actual sloped underground entrances, two longitudinal service corridors and a central cross-connector; dedicated tunnel minimap layer and underground patrols.
+- Walkable mezzanines with two ramp approaches, railings, deck cover and furnished rooms in qualifying large halls.
+- Additional Synty vehicles, street lamps, outdoor cover, ground wear and distant scenery.
+- Two independently available primary intel objectives, three optional objectives, three alternate squad extraction zones. Alpha has helicopter presentation; Bravo and Charlie use ground extraction. Insertion remains fixed at the south-west gate.
 
-This is a geometry-first implementation, not the finished concept art. Underground tunnels, selectable insertion sites, detailed multi-floor interiors, dedicated rail assets, district streaming, navigation performance profiling and visual/runtime verification remain future work. The existing 140 m mission and networking protocol are retained.
+## Validation
+From the repository root, using Godot 4.3:
+```sh
+godot --headless --path game --editor --import
+godot --headless --path game res://tests/MegacomplexCheck.tscn
+```
+The geometry test checks objective references, extraction zones, ramp and tunnel floor collision, navigation baking time and underground/surface path connectivity. Run the existing tools/run_coop_test.sh for the original mission regression, and play OP-01X with a matching server/client build. Tests are supplied, not executed in the ChatGPT environment (Godot unavailable). The art is an in-engine geometry/detail pass, not a pixel-identical reconstruction of the concept. Full floor-by-floor rooms, selectable insertions, actual drainage water depth, dedicated rail assets, district streaming/LOD profiling and rendered playtesting remain open.

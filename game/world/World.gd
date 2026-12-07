@@ -113,7 +113,7 @@ func _environment() -> void:
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.5
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = 120.0
+	sun.directional_shadow_max_distance = 180.0 if mission.get("map","") == "megacomplex" else 120.0
 	sun.light_angular_distance = 0.6
 	add_child(sun)
 	# drifting dust motes for atmosphere
