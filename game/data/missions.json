@@ -4,7 +4,7 @@
 		"code": "OP-01",
 		"name": "FIRST CONTACT",
 		"playable": true,
-		"map": "industrial",
+		"map": "campaign",
 		"environment": "Abandoned industrial facility",
 		"time_of_day": "dusk",
 		"weather": "clear",
@@ -365,7 +365,8 @@
 		"rewards": {
 			"completion_xp": 300,
 			"completion_credits": 200
-		}
+		},
+		"map_theme": "industrial"
 	},
 	{
 		"id": "op01x",
@@ -740,54 +741,1763 @@
 		"id": "op02",
 		"code": "OP-02",
 		"name": "SILENT ENTRY",
-		"playable": false,
+		"playable": true,
 		"environment": "Urban outskirts",
-		"briefing": "Locate and rescue captured personnel. Requires campaign milestone M6.",
-		"unlock_after": "op01"
+		"briefing": "Enter the occupied town, release detainees and recover occupation records. Hotel intelligence is optional.",
+		"map": "campaign",
+		"map_theme": "urban",
+		"time_of_day": "dusk",
+		"weather": "clear",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-353,
+				0,
+				323
+			],
+			[
+				-351,
+				0,
+				323
+			],
+			[
+				-349,
+				0,
+				323
+			],
+			[
+				-347,
+				0,
+				323
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Release detained personnel",
+				"description": "Release detained personnel",
+				"type": "interact",
+				"target": "detention",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Recover occupation records",
+				"description": "Recover occupation records",
+				"type": "interact",
+				"target": "occupation_intel",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Inspect hotel intelligence",
+				"description": "Inspect hotel intelligence",
+				"type": "interact",
+				"target": "hotel_intel",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						-258.82,
+						0,
+						-206.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-280.32,
+						0,
+						-205.78
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						-71,
+						0,
+						-249
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						160.4,
+						0,
+						-252
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						140.4,
+						0,
+						-251.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						258.58,
+						0,
+						-159
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						96.62,
+						0,
+						-162.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						78.12,
+						0,
+						-162.02
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-209.78,
+						0,
+						146.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-140.9,
+						0,
+						-13
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-158.4,
+						0,
+						-12.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						-269.68,
+						0,
+						-45.3
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						55.8,
+						0,
+						115
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						40.8,
+						0,
+						115.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						151.18,
+						0,
+						250.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						271.7,
+						0,
+						92.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						249.2,
+						0,
+						92.94
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-260.38,
+						0,
+						270.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-48.3,
+						0,
+						326
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-70.8,
+						0,
+						326.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						332.94,
+						0,
+						-31.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-52.2,
+						0,
+						187
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-67.2,
+						0,
+						187.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						108.84,
+						0,
+						-13.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						290.06,
+						0,
+						246.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						274.56,
+						0,
+						246.88
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	},
 	{
 		"id": "op03",
 		"code": "OP-03",
 		"name": "BROKEN SIGNAL",
-		"playable": false,
+		"playable": true,
 		"environment": "Communications facility",
-		"briefing": "Disrupt the Dominion communications network.",
-		"unlock_after": "op02"
+		"briefing": "Investigate the communications installation. Disable relay control and recover uplink logs in either order.",
+		"map": "campaign",
+		"map_theme": "comms",
+		"time_of_day": "dusk",
+		"weather": "clear",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-281,
+				0,
+				252
+			],
+			[
+				-279,
+				0,
+				252
+			],
+			[
+				-277,
+				0,
+				252
+			],
+			[
+				-275,
+				0,
+				252
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Disable relay control",
+				"description": "Disable relay control",
+				"type": "interact",
+				"target": "relay_control",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Recover uplink logs",
+				"description": "Recover uplink logs",
+				"type": "interact",
+				"target": "uplink_data",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Disable backup power",
+				"description": "Disable backup power",
+				"type": "interact",
+				"target": "backup_power",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						-125.25,
+						0,
+						-118.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-144,
+						0,
+						-117.95
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						135.92,
+						0,
+						-66.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						9.36,
+						0,
+						-173.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-8.64,
+						0,
+						-173.12
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						208.32,
+						0,
+						168.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-176.55,
+						0,
+						140
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-192.8,
+						0,
+						140.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-180.9,
+						0,
+						-5.600000000000001
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						169.36,
+						0,
+						35.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						151.36,
+						0,
+						36.26
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						9.1,
+						0,
+						180.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-13.76,
+						0,
+						253
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-25.759999999999998,
+						0,
+						253.3
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						252.28,
+						0,
+						-148
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	},
 	{
 		"id": "op04",
 		"code": "OP-04",
 		"name": "COLD FRONTIER",
-		"playable": false,
+		"playable": true,
 		"environment": "Snow research station",
-		"briefing": "Investigate a silent research station.",
-		"unlock_after": "op03"
+		"briefing": "Explore the snow-covered research station, collect research archives and distress records.",
+		"map": "campaign",
+		"map_theme": "snow",
+		"time_of_day": "dusk",
+		"weather": "snow",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-303,
+				0,
+				275
+			],
+			[
+				-301,
+				0,
+				275
+			],
+			[
+				-299,
+				0,
+				275
+			],
+			[
+				-297,
+				0,
+				275
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Recover research archives",
+				"description": "Recover research archives",
+				"type": "interact",
+				"target": "research_data",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Locate distress records",
+				"description": "Locate distress records",
+				"type": "interact",
+				"target": "distress_records",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Retrieve weather station logs",
+				"description": "Retrieve weather station logs",
+				"type": "interact",
+				"target": "weather_logs",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						-98.3,
+						0,
+						-85.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-120.8,
+						0,
+						-84.85
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						142.66,
+						0,
+						-125.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-210.64,
+						0,
+						-186.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-228.64,
+						0,
+						-186.05
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-225.38,
+						0,
+						-3.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						190.92,
+						0,
+						-6.400000000000002
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						169.92,
+						0,
+						-5.780000000000001
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						217.8,
+						0,
+						128.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-173.3,
+						0,
+						194.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-195.8,
+						0,
+						194.74
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						14.1,
+						0,
+						158.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						117.15,
+						0,
+						237.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						103.4,
+						0,
+						238.02
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						9.1,
+						0,
+						-221.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						280.85,
+						0,
+						232
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						269.6,
+						0,
+						232.4
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	},
 	{
 		"id": "op05",
 		"code": "OP-05",
 		"name": "DEAD ZONE",
-		"playable": false,
+		"playable": true,
 		"environment": "Restricted research facility",
-		"briefing": "Recover evidence of an undisclosed Dominion operation.",
-		"unlock_after": "op04"
+		"briefing": "Investigate the abandoned research facility. Recover experiment data and containment logs.",
+		"map": "campaign",
+		"map_theme": "lab",
+		"time_of_day": "dusk",
+		"weather": "clear",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-283,
+				0,
+				252
+			],
+			[
+				-281,
+				0,
+				252
+			],
+			[
+				-279,
+				0,
+				252
+			],
+			[
+				-277,
+				0,
+				252
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Recover experiment data",
+				"description": "Recover experiment data",
+				"type": "interact",
+				"target": "experiment_data",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Retrieve containment logs",
+				"description": "Retrieve containment logs",
+				"type": "interact",
+				"target": "containment_logs",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Download security backup",
+				"description": "Download security backup",
+				"type": "interact",
+				"target": "security_backup",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						-75.96,
+						0,
+						-37.400000000000006
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-102.96,
+						0,
+						-36.58
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						132.35,
+						0,
+						-62.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-187.6,
+						0,
+						136.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-207.6,
+						0,
+						137.36
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						138.14,
+						0,
+						112.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-205.64,
+						0,
+						-146.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-223.64,
+						0,
+						-145.95
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						239.36,
+						0,
+						-142.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-13.299999999999999,
+						0,
+						178.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-35.8,
+						0,
+						179.22
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						229.1,
+						0,
+						189
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						9.36,
+						0,
+						-196.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-8.64,
+						0,
+						-195.74
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-218.76,
+						0,
+						239.6
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	},
 	{
 		"id": "op06",
 		"code": "OP-06",
 		"name": "IRON VEIL",
-		"playable": false,
+		"playable": true,
 		"environment": "Military compound",
-		"briefing": "Strike a strategic Dominion command location.",
-		"unlock_after": "op05"
+		"briefing": "Enter the military airbase, recover command intelligence and disable the communications console.",
+		"map": "campaign",
+		"map_theme": "airbase",
+		"time_of_day": "dusk",
+		"weather": "clear",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-452,
+				0,
+				340
+			],
+			[
+				-450,
+				0,
+				340
+			],
+			[
+				-448,
+				0,
+				340
+			],
+			[
+				-446,
+				0,
+				340
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Recover command intelligence",
+				"description": "Recover command intelligence",
+				"type": "interact",
+				"target": "command_data",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Disable communications console",
+				"description": "Disable communications console",
+				"type": "interact",
+				"target": "air_defense",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Retrieve logistics records",
+				"description": "Retrieve logistics records",
+				"type": "interact",
+				"target": "supply_records",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo",
+					"extract_charlie"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						59.3,
+						0,
+						-195.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						31.8,
+						0,
+						-194.44
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						-290.12,
+						0,
+						-208.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-314.4,
+						0,
+						-40.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-344.4,
+						0,
+						-39.85
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-150.7,
+						0,
+						-35.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						199.3,
+						0,
+						-45.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						171.8,
+						0,
+						-44.85
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						308.76,
+						0,
+						-191.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-98.3,
+						0,
+						-226.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-120.8,
+						0,
+						-225.78
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						419.88,
+						0,
+						-93.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						313.26,
+						0,
+						246
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						287.76,
+						0,
+						246.7
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-300.44,
+						0,
+						226.6
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						14.040000000000001,
+						0,
+						252.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-12.959999999999999,
+						0,
+						253.07999999999998
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-418.5,
+						0,
+						292
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						409.1,
+						0,
+						131.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						391.6,
+						0,
+						131.74
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						168.32,
+						0,
+						310.6
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	},
 	{
 		"id": "op07",
 		"code": "OP-07",
 		"name": "BLACKOUT",
-		"playable": false,
+		"playable": true,
 		"environment": "Dominion headquarters",
-		"briefing": "End The Dominion's operational network.",
-		"unlock_after": "op06"
+		"briefing": "Enter the Dominion headquarters, recover the command archive and disable the network core.",
+		"map": "campaign",
+		"map_theme": "hq",
+		"time_of_day": "dusk",
+		"weather": "clear",
+		"radio": {
+			"start": "Overwatch: Both priority objectives are active. Choose your route.",
+			"extraction_open": "Overwatch: Extraction is open. Regroup at one marked site."
+		},
+		"spawn_points": [
+			[
+				-348,
+				0,
+				333
+			],
+			[
+				-346,
+				0,
+				333
+			],
+			[
+				-344,
+				0,
+				333
+			],
+			[
+				-342,
+				0,
+				333
+			]
+		],
+		"respawn": {
+			"mode": "on_objective"
+		},
+		"fail_conditions": {
+			"all_down": true
+		},
+		"objectives": [
+			{
+				"id": "primary_1",
+				"name": "Recover Dominion command archive",
+				"description": "Recover Dominion command archive",
+				"type": "interact",
+				"target": "command_archive",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "primary_2",
+				"name": "Disable the command network",
+				"description": "Disable the command network",
+				"type": "interact",
+				"target": "network_core",
+				"hold_time": 5,
+				"primary": true,
+				"depends": [],
+				"reward": {
+					"xp": 250,
+					"credits": 150
+				}
+			},
+			{
+				"id": "optional_1",
+				"name": "Recover communications records",
+				"description": "Recover communications records",
+				"type": "interact",
+				"target": "communications",
+				"hold_time": 5,
+				"primary": false,
+				"depends": [],
+				"reward": {
+					"xp": 125,
+					"credits": 75
+				}
+			},
+			{
+				"id": "extract",
+				"name": "Extract at any marked site",
+				"description": "All active operators must regroup at one extraction site.",
+				"type": "extraction",
+				"zone": "extraction_zone",
+				"alternate_zones": [
+					"extraction_zone",
+					"extract_bravo",
+					"extract_charlie"
+				],
+				"hold_time": 8,
+				"primary": true,
+				"depends": [
+					"primary_1",
+					"primary_2"
+				],
+				"reward": {
+					"xp": 220,
+					"credits": 120
+				},
+				"rule": "all_active_inside"
+			}
+		],
+		"enemy_groups": {
+			"initial": [
+				{
+					"type": "infantry",
+					"pos": [
+						-96.66,
+						0,
+						-98
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-126.16,
+						0,
+						-97.1
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						113.78,
+						0,
+						-78
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						13,
+						0,
+						-236.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-12,
+						0,
+						-235.78
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-253.3,
+						0,
+						-170.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						266.44,
+						0,
+						-165.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						244.44,
+						0,
+						-164.54
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-249.6,
+						0,
+						-7.600000000000001
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						260.4,
+						0,
+						-1.5
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						240.4,
+						0,
+						-0.9499999999999993
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						232.35,
+						0,
+						180.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-208.04,
+						0,
+						165.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						-231.04,
+						0,
+						166.07999999999998
+					],
+					"patrol": []
+				},
+				{
+					"type": "heavy",
+					"pos": [
+						-87.65,
+						0,
+						278
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						116.7,
+						0,
+						287.4
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						94.2,
+						0,
+						287.98
+					],
+					"patrol": []
+				},
+				{
+					"type": "command",
+					"pos": [
+						-295.12,
+						0,
+						276.2
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						319.1,
+						0,
+						281.8
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						301.6,
+						0,
+						282.36
+					],
+					"patrol": []
+				},
+				{
+					"type": "recon",
+					"pos": [
+						-260.9,
+						0,
+						-283
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						279.1,
+						0,
+						-288
+					],
+					"patrol": []
+				},
+				{
+					"type": "infantry",
+					"pos": [
+						261.6,
+						0,
+						-287.6
+					],
+					"patrol": []
+				}
+			]
+		},
+		"rewards": {
+			"completion_xp": 400,
+			"completion_credits": 250
+		}
 	}
 ]

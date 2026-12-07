@@ -1,0 +1,732 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_Barrel_01.fbx" id="A1"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_Chair_01.fbx" id="A2"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_Pallet_01.fbx" id="A3"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_Generator_Large_01.fbx" id="A4"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_Satellite_Dish_01.fbx" id="A5"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Prop_LightPole_01.fbx" id="A6"]
+[ext_resource type="PackedScene" path="res://assets/polygon/PM/Fbx/SM_Env_Rock_01.fbx" id="A7"]
+
+[node name="OP04Art" type="Node3D"]
+
+[node name="barrel_1" parent="." instance=ExtResource("A1")]
+position = Vector3(-150.5, 0, -134.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_2" parent="." instance=ExtResource("A1")]
+position = Vector3(-150.5, 0, -75.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_3" parent="." instance=ExtResource("A1")]
+position = Vector3(-66.5, 0, -134.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_4" parent="." instance=ExtResource("A1")]
+position = Vector3(-66.5, 0, -75.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_5" parent="." instance=ExtResource("A2")]
+position = Vector3(-94.7, 0, -95.25)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_6" parent="." instance=ExtResource("A1")]
+position = Vector3(95.5, 0, -167)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_7" parent="." instance=ExtResource("A1")]
+position = Vector3(95.5, 0, -117)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_8" parent="." instance=ExtResource("A1")]
+position = Vector3(171.5, 0, -167)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_9" parent="." instance=ExtResource("A1")]
+position = Vector3(171.5, 0, -117)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_10" parent="." instance=ExtResource("A2")]
+position = Vector3(145.94, 0, -133.6)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_11" parent="." instance=ExtResource("A1")]
+position = Vector3(-251.5, 0, -219.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_12" parent="." instance=ExtResource("A1")]
+position = Vector3(-251.5, 0, -180.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_13" parent="." instance=ExtResource("A1")]
+position = Vector3(-185.5, 0, -219.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_14" parent="." instance=ExtResource("A1")]
+position = Vector3(-185.5, 0, -180.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_15" parent="." instance=ExtResource("A3")]
+position = Vector3(-207.76, 0, -193.25)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_16" parent="." instance=ExtResource("A1")]
+position = Vector3(-267.5, 0, -44.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_17" parent="." instance=ExtResource("A1")]
+position = Vector3(-267.5, 0, 4.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_18" parent="." instance=ExtResource("A1")]
+position = Vector3(-199.5, 0, -44.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_19" parent="." instance=ExtResource("A1")]
+position = Vector3(-199.5, 0, 4.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_20" parent="." instance=ExtResource("A2")]
+position = Vector3(-222.42, 0, -11.75)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_21" parent="." instance=ExtResource("A1")]
+position = Vector3(142.5, 0, -53)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_22" parent="." instance=ExtResource("A1")]
+position = Vector3(142.5, 0, 3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_23" parent="." instance=ExtResource("A1")]
+position = Vector3(220.5, 0, -53)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_24" parent="." instance=ExtResource("A1")]
+position = Vector3(220.5, 0, 3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_25" parent="." instance=ExtResource("A2")]
+position = Vector3(194.28, 0, -15.7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_26" parent="." instance=ExtResource("A1")]
+position = Vector3(184.5, 0, 95)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_27" parent="." instance=ExtResource("A1")]
+position = Vector3(184.5, 0, 135)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_28" parent="." instance=ExtResource("A1")]
+position = Vector3(238.5, 0, 95)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_29" parent="." instance=ExtResource("A1")]
+position = Vector3(238.5, 0, 135)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_30" parent="." instance=ExtResource("A2")]
+position = Vector3(220.2, 0, 121.9)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_31" parent="." instance=ExtResource("A1")]
+position = Vector3(-225.5, 0, 154)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_32" parent="." instance=ExtResource("A1")]
+position = Vector3(-225.5, 0, 202)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_33" parent="." instance=ExtResource("A1")]
+position = Vector3(-141.5, 0, 154)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_34" parent="." instance=ExtResource("A1")]
+position = Vector3(-141.5, 0, 202)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_35" parent="." instance=ExtResource("A3")]
+position = Vector3(-169.7, 0, 186.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_36" parent="." instance=ExtResource("A1")]
+position = Vector3(-25.5, 0, 125)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_37" parent="." instance=ExtResource("A1")]
+position = Vector3(-25.5, 0, 165)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_38" parent="." instance=ExtResource("A1")]
+position = Vector3(38.5, 0, 125)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_39" parent="." instance=ExtResource("A1")]
+position = Vector3(38.5, 0, 165)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_40" parent="." instance=ExtResource("A3")]
+position = Vector3(16.9, 0, 151.9)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_41" parent="." instance=ExtResource("A1")]
+position = Vector3(87, 0, 207)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_42" parent="." instance=ExtResource("A1")]
+position = Vector3(87, 0, 243)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_43" parent="." instance=ExtResource("A1")]
+position = Vector3(136, 0, 207)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_44" parent="." instance=ExtResource("A1")]
+position = Vector3(136, 0, 243)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_45" parent="." instance=ExtResource("A3")]
+position = Vector3(119.35, 0, 231.3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_46" parent="." instance=ExtResource("A1")]
+position = Vector3(-30.5, 0, -254)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_47" parent="." instance=ExtResource("A1")]
+position = Vector3(-30.5, 0, -216)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_48" parent="." instance=ExtResource("A1")]
+position = Vector3(33.5, 0, -254)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_49" parent="." instance=ExtResource("A1")]
+position = Vector3(33.5, 0, -216)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_50" parent="." instance=ExtResource("A2")]
+position = Vector3(11.9, 0, -228.4)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_51" parent="." instance=ExtResource("A1")]
+position = Vector3(257, 0, 203)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_52" parent="." instance=ExtResource("A1")]
+position = Vector3(257, 0, 237)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_53" parent="." instance=ExtResource("A1")]
+position = Vector3(296, 0, 203)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="barrel_54" parent="." instance=ExtResource("A1")]
+position = Vector3(296, 0, 237)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="chair_55" parent="." instance=ExtResource("A2")]
+position = Vector3(282.65, 0, 226)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="gen_56" parent="." instance=ExtResource("A4")]
+position = Vector3(-122.5, 1.4, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="gen_57" parent="." instance=ExtResource("A4")]
+position = Vector3(-97.5, 1.4, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="gen_58" parent="." instance=ExtResource("A4")]
+position = Vector3(92.5, 1.4, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="gen_59" parent="." instance=ExtResource("A4")]
+position = Vector3(117.5, 1.4, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="dish_60" parent="." instance=ExtResource("A5")]
+position = Vector3(187.35, 1, -240)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(2, 2, 2)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="dish_61" parent="." instance=ExtResource("A5")]
+position = Vector3(212.65, 1, -240)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(2, 2, 2)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_62" parent="." instance=ExtResource("A3")]
+position = Vector3(-167.7, 0, -96.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_63" parent="." instance=ExtResource("A6")]
+position = Vector3(-98.2, 0, -63.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_64" parent="." instance=ExtResource("A3")]
+position = Vector3(78.3, 0, -134)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_65" parent="." instance=ExtResource("A3")]
+position = Vector3(185.7, 0, -134)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_66" parent="." instance=ExtResource("A6")]
+position = Vector3(142.84, 0, -105)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_67" parent="." instance=ExtResource("A3")]
+position = Vector3(-268.7, 0, -193.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_68" parent="." instance=ExtResource("A3")]
+position = Vector3(-171.3, 0, -193.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_69" parent="." instance=ExtResource("A6")]
+position = Vector3(-210.36, 0, -168.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_70" parent="." instance=ExtResource("A3")]
+position = Vector3(-284.7, 0, -12.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_71" parent="." instance=ExtResource("A3")]
+position = Vector3(-185.3, 0, -12.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_72" parent="." instance=ExtResource("A6")]
+position = Vector3(-225.12, 0, 16.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_73" parent="." instance=ExtResource("A3")]
+position = Vector3(125.3, 0, -16.4)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_74" parent="." instance=ExtResource("A3")]
+position = Vector3(234.7, 0, -16.4)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_75" parent="." instance=ExtResource("A6")]
+position = Vector3(191.08, 0, 15)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_76" parent="." instance=ExtResource("A3")]
+position = Vector3(167.3, 0, 122)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_77" parent="." instance=ExtResource("A3")]
+position = Vector3(252.7, 0, 122)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_78" parent="." instance=ExtResource("A6")]
+position = Vector3(218.2, 0, 147)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_79" parent="." instance=ExtResource("A3")]
+position = Vector3(-242.7, 0, 185.8)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_80" parent="." instance=ExtResource("A3")]
+position = Vector3(-127.3, 0, 185.8)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_81" parent="." instance=ExtResource("A6")]
+position = Vector3(-173.2, 0, 214)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_82" parent="." instance=ExtResource("A3")]
+position = Vector3(-42.7, 0, 152)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_83" parent="." instance=ExtResource("A3")]
+position = Vector3(52.7, 0, 152)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_84" parent="." instance=ExtResource("A6")]
+position = Vector3(14.4, 0, 177)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_85" parent="." instance=ExtResource("A3")]
+position = Vector3(69.8, 0, 231.6)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_86" parent="." instance=ExtResource("A3")]
+position = Vector3(150.2, 0, 231.6)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_87" parent="." instance=ExtResource("A6")]
+position = Vector3(117.6, 0, 255)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_88" parent="." instance=ExtResource("A3")]
+position = Vector3(-47.7, 0, -228.2)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_89" parent="." instance=ExtResource("A3")]
+position = Vector3(47.7, 0, -228.2)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_90" parent="." instance=ExtResource("A6")]
+position = Vector3(9.4, 0, -204)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="pallet_91" parent="." instance=ExtResource("A3")]
+position = Vector3(239.8, 0, 226.4)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="lamp_92" parent="." instance=ExtResource("A6")]
+position = Vector3(281.4, 0, 249)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_93" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -299)
+rotation_degrees = Vector3(0, 61, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_94" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -254)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_95" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -209)
+rotation_degrees = Vector3(0, 151, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_96" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -164)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_97" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -119)
+rotation_degrees = Vector3(0, 241, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_98" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -74)
+rotation_degrees = Vector3(0, 286, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_99" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, -29)
+rotation_degrees = Vector3(0, 331, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_100" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 16)
+rotation_degrees = Vector3(0, 16, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_101" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 61)
+rotation_degrees = Vector3(0, 61, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_102" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 106)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_103" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 151)
+rotation_degrees = Vector3(0, 151, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_104" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 196)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_105" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 241)
+rotation_degrees = Vector3(0, 241, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_106" parent="." instance=ExtResource("A7")]
+position = Vector3(-342, 0, 286)
+rotation_degrees = Vector3(0, 286, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_107" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -299)
+rotation_degrees = Vector3(0, 61, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_108" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -254)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_109" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -209)
+rotation_degrees = Vector3(0, 151, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_110" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -164)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_111" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -119)
+rotation_degrees = Vector3(0, 241, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_112" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -74)
+rotation_degrees = Vector3(0, 286, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_113" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, -29)
+rotation_degrees = Vector3(0, 331, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_114" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 16)
+rotation_degrees = Vector3(0, 16, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_115" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 61)
+rotation_degrees = Vector3(0, 61, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_116" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 106)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_117" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 151)
+rotation_degrees = Vector3(0, 151, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_118" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 196)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_119" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 241)
+rotation_degrees = Vector3(0, 241, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+
+[node name="rock_120" parent="." instance=ExtResource("A7")]
+position = Vector3(342, 0, 286)
+rotation_degrees = Vector3(0, 286, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+metadata/atlas = "PM/Textures/PolygonMilitary_Texture_01_A.png"
+

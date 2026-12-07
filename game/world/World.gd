@@ -50,6 +50,8 @@ func _build_map(with_visuals: bool) -> void:
 	_map_root.name = "Map"
 	_nav.add_child(_map_root)
 	match mission.get("map", "industrial"):
+		"campaign":
+			map_info = CampaignMap.build(_map_root, mission_id, with_visuals)
 		"megacomplex":
 			map_info = MegacomplexMap.new().build(_map_root)
 		_:
@@ -103,6 +105,27 @@ func _environment() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.10
 	env.adjustment_saturation = 0.98
+	# Mission-specific atmosphere without changing the authoritative collision.
+	match mission.get("map_theme", ""):
+		"urban":
+			env.fog_light_color = Color(0.77,0.73,0.62)
+			env.fog_density = 0.002
+		"comms":
+			env.fog_light_color = Color(0.65,0.72,0.67)
+			env.fog_density = 0.003
+		"snow":
+			sm.sky_top_color = Color(0.43,0.56,0.70)
+			sm.sky_horizon_color = Color(0.80,0.86,0.91)
+			env.fog_light_color = Color(0.78,0.85,0.93)
+			env.fog_density = 0.006
+			env.volumetric_fog_albedo = Color(0.82,0.88,0.94)
+			env.ambient_light_energy = 1.0
+		"lab":
+			env.fog_light_color = Color(0.50,0.62,0.59)
+			env.adjustment_saturation = 0.80
+		"hq":
+			env.fog_light_color = Color(0.61,0.66,0.72)
+			env.adjustment_saturation = 0.86
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -113,7 +136,7 @@ func _environment() -> void:
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.5
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = 180.0 if mission.get("map","") == "megacomplex" else 120.0
+	sun.directional_shadow_max_distance = 180.0 if mission.get("map","") in ["campaign", "megacomplex"] else 120.0
 	sun.light_angular_distance = 0.6
 	add_child(sun)
 	# drifting dust motes for atmosphere
@@ -151,7 +174,7 @@ func setup(r: Room, mid: String, sid: String) -> void:
 	_build_map(false)
 	var nm := NavigationMesh.new()
 	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
-	nm.cell_size = 0.5 if mission.get("map", "") == "megacomplex" else 0.25
+	nm.cell_size = 0.5 if mission.get("map", "") in ["campaign", "megacomplex"] else 0.25
 	nm.cell_height = 0.25
 	nm.agent_radius = 0.4
 	nm.agent_height = 1.8
